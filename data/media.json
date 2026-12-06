@@ -1,0 +1,13 @@
+{
+  "items": [
+    {
+      "title": "Add your first media item",
+      "type": "Photo",
+      "date": "2026-12-06",
+      "image": "",
+      "youtube": "",
+      "link": "",
+      "caption": "Sample entry — add photos, YouTube videos, interviews and press mentions from the admin panel."
+    }
+  ]
+}

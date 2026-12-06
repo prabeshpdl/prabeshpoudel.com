@@ -1,0 +1,35 @@
+{
+  "name": "Prabesh Poudel",
+  "tagline": "A banker, educator and entrepreneur working for jobs, sustainable tourism and a stronger Nepal.",
+  "hero_image": "",
+  "photo": "",
+  "intro": "Prabesh Poudel is a banker, entrepreneur and educator based in Pokhara, Nepal.",
+  "bio": [
+    "He is Branch Manager at Green Development Bank Ltd in Pokhara, where he grew the branch loan portfolio from NPR 17 crore to NPR 50 crore and deposits from NPR 31 crore to NPR 55 crore in two years, while keeping the branch fully compliant with NRB, AML/CFT and KYC requirements.",
+    "Alongside banking, he is Director of SmileWorks Solutions, a business process outsourcing company with teams in Pokhara and Kathmandu serving U.S. healthcare and dental practices, creating skilled, international-standard jobs for young Nepalis. He also co-founded Global Citizens, which runs volunteer programs, educational travel and community projects in Nepal, and is launching the Global Roots Marketplace for sustainable products from local makers.",
+    "He teaches Events and Tourism on the BBA program at Informatics College Pokhara (affiliated with London Metropolitan University), bringing real cases from Pokhara's tourism economy into the classroom, and teaches Tourism and Mountaineering at diploma level under CTEVT.",
+    "Prabesh holds an MBA in Finance from Asia Pacific University (APU), an MBS in Marketing from Tribhuvan University, a BBA from Pokhara University, and a Bachelor of Laws (LLB) from the Faculty of Law, Tribhuvan University. His interests span fintech, development finance, sustainable and regenerative tourism, job creation and the law."
+  ],
+  "email": "pkrs_prabesh@hotmail.com",
+  "phone": "",
+  "location": "Pokhara, Nepal",
+  "linkedin": "https://www.linkedin.com/in/prabeshpoudel/",
+  "facebook": "",
+  "twitter": "",
+  "instagram": "",
+  "experience": [
+    {"role": "Branch Manager", "org": "Green Development Bank Ltd", "period": "2024 – Present", "place": "Pokhara"},
+    {"role": "Director", "org": "SmileWorks Solutions Pvt. Ltd.", "period": "2025 – Present", "place": "Kathmandu & Pokhara"},
+    {"role": "Lecturer – Events and Tourism", "org": "Informatics College Pokhara", "period": "2025 – Present", "place": "Pokhara"},
+    {"role": "Co-founder", "org": "Global Citizens", "period": "2025 – Present", "place": "Pokhara"},
+    {"role": "Relationship Manager", "org": "Green Development Bank Ltd", "period": "2022 – 2024", "place": "Pokhara"},
+    {"role": "Business Development Officer", "org": "Imark Digital", "period": "2020 – 2021", "place": "Kathmandu"},
+    {"role": "Junior Officer – Sales", "org": "Sipradi Autoparts (Tata Genuine Parts)", "period": "2018 – 2020", "place": "Pokhara"}
+  ],
+  "education": [
+    {"degree": "Bachelor of Laws (LLB)", "school": "Faculty of Law, Tribhuvan University", "period": "2023 – 2026"},
+    {"degree": "MBA, Finance", "school": "Asia Pacific University of Technology & Innovation (APU)", "period": "2021 – 2024"},
+    {"degree": "MBS, Marketing", "school": "Tribhuvan University, Prithvi Narayan Campus", "period": "2019 – 2021"},
+    {"degree": "BBA, Marketing", "school": "Pokhara University, Pokhara College of Management", "period": "2013 – 2017"}
+  ]
+}
