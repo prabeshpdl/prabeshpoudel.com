@@ -1,0 +1,100 @@
+backend:
+  name: github
+  repo: prabeshpdl/prabeshpoudel.com
+  branch: main
+
+media_folder: images/uploads
+public_folder: /images/uploads
+site_url: https://prabeshpoudel.com
+display_url: https://prabeshpoudel.com
+logo_url: /assets/favicon.svg
+
+collections:
+  - name: settings
+    label: Home & Profile
+    files:
+      - name: site
+        label: Profile, bio & contact
+        file: data/site.json
+        fields:
+          - {name: name, label: Full name, widget: string}
+          - {name: tagline, label: Tagline under banner, widget: string}
+          - {name: hero_image, label: Banner image (wide photo), widget: image, required: false}
+          - {name: photo, label: Profile photo, widget: image, required: false}
+          - {name: intro, label: First line of bio, widget: string}
+          - {name: bio, label: Bio paragraphs, widget: list, field: {name: p, label: Paragraph, widget: text}}
+          - name: experience
+            label: Experience
+            widget: list
+            summary: "{{role}} — {{org}}"
+            fields:
+              - {name: role, label: Role, widget: string}
+              - {name: org, label: Organisation, widget: string}
+              - {name: period, label: Period, widget: string}
+              - {name: place, label: Place, widget: string, required: false}
+          - name: education
+            label: Education
+            widget: list
+            summary: "{{degree}}"
+            fields:
+              - {name: degree, label: Degree, widget: string}
+              - {name: school, label: School, widget: string}
+              - {name: period, label: Period, widget: string}
+          - {name: email, label: Email (contact form sends here), widget: string}
+          - {name: phone, label: Phone (leave empty to hide), widget: string, required: false}
+          - {name: location, label: Location, widget: string, required: false}
+          - {name: linkedin, label: LinkedIn URL, widget: string, required: false}
+          - {name: facebook, label: Facebook URL, widget: string, required: false}
+          - {name: twitter, label: X / Twitter URL, widget: string, required: false}
+          - {name: instagram, label: Instagram URL, widget: string, required: false}
+
+  - name: content
+    label: Articles, Projects & Media
+    files:
+      - name: articles
+        label: Articles & Blogs
+        file: data/articles.json
+        fields:
+          - name: items
+            label: Posts
+            widget: list
+            summary: "{{date}} — {{title}}"
+            fields:
+              - {name: title, label: Title, widget: string}
+              - {name: type, label: Type, widget: select, options: [Blog, Newspaper Article], default: Blog}
+              - {name: date, label: Date, widget: datetime, time_format: false, format: YYYY-MM-DD, date_format: YYYY-MM-DD}
+              - {name: outlet, label: Newspaper / outlet (for articles), widget: string, required: false}
+              - {name: link, label: Link to original (for newspaper articles), widget: string, required: false}
+              - {name: image, label: Cover image, widget: image, required: false}
+              - {name: summary, label: Short summary, widget: text}
+              - {name: body, label: Full text (blank line = new paragraph), widget: text, required: false}
+      - name: projects
+        label: Projects
+        file: data/projects.json
+        fields:
+          - name: items
+            label: Projects
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - {name: title, label: Title, widget: string}
+              - {name: role, label: Role / subtitle, widget: string, required: false}
+              - {name: image, label: Image, widget: image, required: false}
+              - {name: link, label: Website link, widget: string, required: false}
+              - {name: summary, label: Description, widget: text}
+      - name: media
+        label: Media
+        file: data/media.json
+        fields:
+          - name: items
+            label: Media items
+            widget: list
+            summary: "{{date}} — {{title}}"
+            fields:
+              - {name: title, label: Title, widget: string}
+              - {name: type, label: Type, widget: select, options: [Photo, Video, Interview, Press, Talk], default: Photo}
+              - {name: date, label: Date, widget: datetime, time_format: false, format: YYYY-MM-DD, date_format: YYYY-MM-DD}
+              - {name: image, label: Photo, widget: image, required: false}
+              - {name: youtube, label: YouTube link (optional), widget: string, required: false}
+              - {name: link, label: External link (optional), widget: string, required: false}
+              - {name: caption, label: Caption, widget: text, required: false}
