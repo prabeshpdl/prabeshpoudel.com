@@ -24,6 +24,14 @@ collections:
           - {name: hero_image, label: Optional background photo for top section, widget: image, required: false}
           - {name: photo, label: Profile photo, widget: image, required: false}
           - {name: quote, label: Personal quote, widget: text, required: false}
+          - name: badges
+            label: Slogans on photo (two)
+            widget: list
+            max: 2
+            summary: "{{title}}"
+            fields:
+              - {name: title, label: Slogan, widget: string}
+              - {name: text, label: Short line under slogan, widget: string, required: false}
           - name: stats
             label: Achievement numbers (animated)
             widget: list
