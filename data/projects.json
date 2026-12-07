@@ -5,28 +5,41 @@
       "role": "Co-founder",
       "image": "",
       "link": "https://www.global-citizens.net",
-      "summary": "International volunteering, educational travel, cultural immersion and community-led projects in Nepal. We have hosted 32 travellers from countries including the United States, India, Liberia and Pakistan, working with local farmers, homestays and drivers."
+      "summary": "International volunteering, educational travel, cultural immersion and community-led projects in Nepal. We have hosted 32 travellers from countries including the United States, India, Liberia and Pakistan, working with local farmers, homestays and drivers.",
+      "logo": "/images/logos/global-citizens.png"
     },
     {
       "title": "Global Roots",
       "role": "An initiative of Global Citizens",
       "image": "",
-      "link": "",
-      "summary": "Regenerative tourism and a marketplace for local makers: digital storytelling, product photography and cultural experiences that help farmers and artisans reach the world while keeping ownership of their heritage."
+      "link": "https://roots.global-citizens.net",
+      "summary": "Regenerative tourism and a marketplace for local makers: digital storytelling, product photography and cultural experiences that help farmers and artisans reach the world while keeping ownership of their heritage.",
+      "logo": "/images/logos/global-roots.png"
     },
     {
       "title": "SmileWorks Solutions",
       "role": "Director · BPO",
       "image": "",
-      "link": "",
-      "summary": "A business process outsourcing company with teams in Pokhara and Kathmandu serving U.S. healthcare and dental practices — revenue cycle, bookkeeping, scheduling, CRM and digital marketing — creating skilled jobs for young Nepalis."
+      "link": "https://smileworksglobal.com",
+      "summary": "A business process outsourcing company with teams in Pokhara and Kathmandu serving U.S. healthcare and dental practices — revenue cycle, bookkeeping, scheduling, CRM and digital marketing — creating skilled jobs for young Nepalis.",
+      "logo": "/images/logos/smileworks.png",
+      "dark": true
+    },
+    {
+      "title": "Global Citizens Volunteers & Interns",
+      "role": "Program of Global Citizens",
+      "logo": "/images/logos/gc-volunteers.png",
+      "image": "",
+      "link": "https://www.global-citizens.net",
+      "summary": "Volunteer and internship placements in education, health, agriculture and community projects around Pokhara, with homestays and cultural learning."
     },
     {
       "title": "Teaching Cultural Tourism",
       "role": "Lecturer",
       "image": "",
       "link": "",
-      "summary": "Managing Cultural Tourism and Regeneration on a London Metropolitan University-affiliated BBA in Pokhara, and Tourism & Mountaineering under CTEVT — with students building real destination transformation plans."
+      "summary": "Managing Cultural Tourism and Regeneration on a London Metropolitan University-affiliated BBA in Pokhara, and Tourism & Mountaineering under CTEVT — with students building real destination transformation plans.",
+      "logo": ""
     }
   ]
 }
