@@ -7,7 +7,7 @@ media_folder: images/uploads
 public_folder: /images/uploads
 site_url: https://prabeshpoudel.com
 display_url: https://prabeshpoudel.com
-logo_url: /assets/favicon.svg
+logo_url: /assets/avatar.svg
 
 collections:
   - name: settings
@@ -41,13 +41,26 @@ collections:
               - {name: icon, label: Icon (one symbol or emoji), widget: string}
               - {name: title, label: Title, widget: string}
               - {name: text, label: Text, widget: text}
+          - name: ventures
+            label: Ventures (logo cards)
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - {name: name, label: Name, widget: string}
+              - {name: role, label: Your role, widget: string, required: false}
+              - {name: logo, label: Logo, widget: image}
+              - {name: dark, label: Logo needs dark background, widget: boolean, default: false, required: false}
+              - {name: url, label: Website, widget: string}
+              - {name: text, label: Short description, widget: text}
           - name: engagement
-            label: Social engagement
+            label: Social engagement (logo cards)
             widget: list
             summary: "{{org}}"
             fields:
-              - {name: org, label: Organisation or cause, widget: string}
-              - {name: text, label: What you do, widget: text}
+              - {name: org, label: Organisation, widget: string}
+              - {name: logo, label: Logo, widget: image, required: false}
+              - {name: url, label: Website, widget: string, required: false}
+              - {name: text, label: Short description, widget: text}
           - {name: research_title, label: Research title (empty hides the section), widget: string, required: false}
           - {name: research_text, label: Research summary, widget: text, required: false}
           - {name: research_questions, label: Research questions, widget: list, required: false, field: {name: q, label: Question, widget: string}}
@@ -110,6 +123,8 @@ collections:
             fields:
               - {name: title, label: Title, widget: string}
               - {name: role, label: Role / subtitle, widget: string, required: false}
+              - {name: logo, label: Logo (shown instead of image), widget: image, required: false}
+              - {name: dark, label: Logo needs dark background, widget: boolean, default: false, required: false}
               - {name: image, label: Image, widget: image, required: false}
               - {name: link, label: Website link, widget: string, required: false}
               - {name: summary, label: Description, widget: text}
