@@ -65,10 +65,10 @@
       ${i.link ? `<a class="more" href="${esc(i.link)}" target="_blank" rel="noopener">Visit ${esc(i.link.replace(/^https?:\/\/(www\.)?/,'').replace(/\/.*$/,''))}</a>` : ''}</div></article>`;
   }
   function orgCard(o, cls){
-    return `<a class="org reveal ${cls||''}" href="${esc(o.url)}" target="_blank" rel="noopener">
-      <div class="plate ${o.dark ? 'dark' : ''}"><img src="${esc(o.logo)}" alt="${esc(o.name || o.org)} logo" loading="lazy"></div>
+    return `<a class="org reveal ${cls||''}" ${o.url ? `href="${esc(o.url)}" target="_blank" rel="noopener"` : ''}>
+      <div class="plate ${o.dark ? 'dark' : ''}">${o.logo ? `<img src="${esc(o.logo)}" alt="${esc(o.name || o.org)} logo" loading="lazy">` : `<span class="plate-i">${esc(initials(o.name || o.org))}</span>`}</div>
       <div class="org-body">${o.role ? `<div class="meta">${esc(o.role)}</div>` : ''}<h3>${esc(o.name || o.org)}</h3><p>${esc(o.text)}</p>
-      <span class="visit">${esc(String(o.url).replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))} ↗</span></div></a>`;
+      ${o.url ? '' : '<!--'}<span class="visit">${esc(String(o.url||'').replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))} ↗</span>${o.url ? '' : '-->'}</div></a>`;
   }
 
   async function home(site){
@@ -97,7 +97,7 @@
     ${st.length ? `<section class="stats" id="impact"><div class="wrap">${st.map(s => `<div class="stat reveal"><b>${esc(s.prefix)}<span class="count" data-to="${esc(s.value)}">0</span><sup>${esc(s.suffix)}</sup></b><span>${esc(s.label)}</span></div>`).join('')}</div></section>` : ''}
 
     ${[...(site.ventures||[]), ...(site.engagement||[])].length ? `<section class="logo-band"><div class="wrap"><p class="band-label">Organisations I build &amp; support</p></div>
-      <div class="marquee"><div class="track">${[0,1].map(() => [...(site.ventures||[]), ...(site.engagement||[])].map(o => `<a href="${esc(o.url)}" target="_blank" rel="noopener" title="${esc(o.name || o.org)}" class="${o.dark ? 'dk' : ''}"><img src="${esc(o.logo)}" alt="${esc(o.name || o.org)}"></a>`).join('')).join('')}</div></div></section>` : ''}
+      <div class="marquee"><div class="track">${[0,1].map(() => [...(site.ventures||[]), ...(site.engagement||[])].filter(o => o.logo).map(o => `<a href="${esc(o.url)}" target="_blank" rel="noopener" title="${esc(o.name || o.org)}" class="${o.dark ? 'dk' : ''}"><img src="${esc(o.logo)}" alt="${esc(o.name || o.org)}"></a>`).join('')).join('')}</div></div></section>` : ''}
 
     <section class="section" id="story"><div class="wrap about">
       <div class="reveal"><span class="eyebrow">My story</span><p class="quote">${esc(site.quote)}</p><div class="sig">${esc(site.name)}</div></div>
