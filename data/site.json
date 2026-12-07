@@ -1,30 +1,44 @@
 {
   "name": "Prabesh Poudel",
-  "headline": "Banking on Nepal's next generation of business.",
-  "roles": ["Banker", "Entrepreneur", "Job Creator", "Fintech Enthusiast", "Educator", "Global Citizen"],
-  "tagline": "Branch Manager at Green Development Bank, Director of SmileWorks Solutions and co-founder of Global Citizens — turning capital, talent and ideas into growth for Pokhara and Nepal.",
+  "headline": "Connecting local communities with global opportunities.",
+  "roles": ["Tourism Entrepreneur", "Global Citizen", "BPO Founder", "Educator", "Community Builder", "Tourism Researcher"],
+  "tagline": "Born and raised in Pokhara, I build tourism, business and learning experiences that put local people at the centre — as designers, owners and beneficiaries.",
   "hero_image": "",
   "photo": "/images/prabesh.jpg",
-  "quote": "Capital, when placed with the right people, builds more than businesses — it builds futures.",
-  "intro": "Prabesh Poudel is a banker, entrepreneur and educator based in Pokhara, Nepal.",
+  "quote": "Communities are not tourism resources. They are partners, entrepreneurs and decision-makers.",
+  "intro": "I grew up in Pokhara, where tourism is part of everyday life.",
   "bio": [
-    "As Branch Manager at Green Development Bank Ltd, he nearly tripled the branch loan portfolio from NPR 17 crore to NPR 50 crore and grew deposits from NPR 31 crore to NPR 55 crore in two years — winning two consecutive loan campaigns while cleaning up bad loans and keeping the branch fully compliant with NRB, AML/CFT and KYC requirements.",
-    "As an entrepreneur, he leads SmileWorks Solutions, a BPO and FDI company with teams in Pokhara and Kathmandu serving U.S. healthcare and dental practices, creating international-standard jobs for young Nepalis. He co-founded Global Citizens, which runs volunteer programs, educational travel and community projects, and is launching the Global Roots Marketplace for sustainable products from local makers.",
-    "He brings this practice into the classroom as a lecturer in Events and Tourism at Informatics College Pokhara, and holds an MBA in Finance, an MBS in Marketing, a BBA and a Bachelor of Laws."
+    "As a child I watched travellers fall in love with our food, our traditions and our mountains — and I also saw that the families who made those experiences possible did not always share fairly in what tourism earned. That gap has shaped everything I do.",
+    "Today I co-lead Global Citizens, which connects international volunteers and learners with farmers, homestays and makers around Pokhara, and I direct SmileWorks Solutions, a BPO company creating international-standard jobs for young Nepalis. I teach cultural tourism and regeneration, volunteer in environmental and health initiatives, and work in banking, where I help young entrepreneurs reach self-employment finance.",
+    "My next chapter is research: understanding how digital innovation, access to finance and community participation can build regenerative tourism enterprises that improve life for the people who host it."
   ],
   "stats": [
-    {"value": "50", "prefix": "NPR ", "suffix": " Cr", "label": "Loan portfolio built at branch level"},
-    {"value": "194", "prefix": "+", "suffix": "%", "label": "Portfolio growth in two years"},
-    {"value": "55", "prefix": "NPR ", "suffix": " Cr", "label": "Deposits grown from NPR 31 Cr"},
-    {"value": "3", "prefix": "", "suffix": "", "label": "Ventures founded or led"}
+    {"value": "32", "prefix": "", "suffix": "", "label": "International travellers hosted through Global Citizens"},
+    {"value": "10", "prefix": "", "suffix": "+", "label": "Treks across Nepal, staying with rural communities"},
+    {"value": "3", "prefix": "", "suffix": "", "label": "Ventures founded or led"},
+    {"value": "4", "prefix": "", "suffix": "", "label": "Degrees across business, finance and law"}
   ],
   "pillars": [
-    {"icon": "₨", "title": "Banking & Credit", "text": "Branch leadership, credit appraisal, recovery and compliance — growing portfolios that stay healthy."},
-    {"icon": "◆", "title": "Entrepreneurship", "text": "Building SmileWorks Solutions: offshore services from Nepal to U.S. healthcare practices, and the jobs that come with them."},
-    {"icon": "◎", "title": "Fintech & Growth", "text": "Digital lending and loan-origination experience from Imark Digital, applied to how branches and businesses scale."},
-    {"icon": "✦", "title": "Tourism & Education", "text": "Co-founder of Global Citizens and lecturer in Events & Tourism — developing people and places around Pokhara."}
+    {"icon": "✦", "title": "Regenerative Tourism", "text": "Global Citizens and Global Roots: volunteering, educational travel, farm and permaculture experiences, and markets for local makers."},
+    {"icon": "◆", "title": "BPO & Job Creation", "text": "SmileWorks Solutions delivers back-office and digital services from Pokhara and Kathmandu to U.S. healthcare practices."},
+    {"icon": "❤", "title": "Social Engagement", "text": "Environmental, health-equity and well-being initiatives with IDEAS for US, Health Equity Corps and Dhana Yoga Foundation."},
+    {"icon": "◎", "title": "Teaching & Research", "text": "Lecturer in cultural tourism and regeneration; researching digital innovation and community well-being in Nepal."}
   ],
-  "email": "pkrs_prabesh@hotmail.com",
+  "engagement": [
+    {"org": "IDEAS for US – Nepal Chapter", "text": "Community-based environmental action and sustainability projects."},
+    {"org": "Health Equity Corps", "text": "Collaborative work on health equity and access for underserved communities."},
+    {"org": "Dhana Yoga Foundation", "text": "Promoting well-being, mindfulness and healthy community living."},
+    {"org": "Youth entrepreneurship finance", "text": "Helping aspiring entrepreneurs access Yuba Swarojgar Karja and Youth and Small Entrepreneur Self-Employment Fund (YSEF) financing."}
+  ],
+  "research_title": "Digital Innovation and Regenerative Tourism Entrepreneurship",
+  "research_text": "I am preparing for doctoral research in Hospitality and Tourism Management. Using Pokhara and its surrounding communities as a setting, I want to understand how financial inclusion, digital capabilities and community participation shape grassroots tourism enterprises and residents' quality of life.",
+  "research_questions": [
+    "What financial, technological and market challenges do grassroots tourism entrepreneurs face?",
+    "How do access to finance and digital capabilities influence local tourism enterprises?",
+    "How can local governments, banks, schools and communities work together for regenerative tourism?",
+    "How does community-led tourism relate to livelihoods, cultural preservation and quality of life?"
+  ],
+  "email": "masterprabesh@gmail.com",
   "phone": "",
   "whatsapp": "",
   "location": "Pokhara, Nepal",
@@ -33,17 +47,17 @@
   "twitter": "",
   "instagram": "",
   "experience": [
+    {"role": "Co-founder", "org": "Global Citizens & Global Roots", "period": "2025 – Present", "place": "Pokhara"},
+    {"role": "Director", "org": "SmileWorks Solutions Pvt. Ltd. (BPO)", "period": "2025 – Present", "place": "Kathmandu & Pokhara"},
+    {"role": "Lecturer – Cultural Tourism & Regeneration", "org": "Informatics College Pokhara (London Metropolitan University) · CTEVT", "period": "2025 – Present", "place": "Pokhara"},
     {"role": "Branch Manager", "org": "Green Development Bank Ltd", "period": "2024 – Present", "place": "Pokhara"},
-    {"role": "Director", "org": "SmileWorks Solutions Pvt. Ltd.", "period": "2025 – Present", "place": "Kathmandu & Pokhara"},
-    {"role": "Co-founder", "org": "Global Citizens", "period": "2025 – Present", "place": "Pokhara"},
-    {"role": "Lecturer – Events and Tourism", "org": "Informatics College Pokhara", "period": "2025 – Present", "place": "Pokhara"},
     {"role": "Relationship Manager", "org": "Green Development Bank Ltd", "period": "2022 – 2024", "place": "Pokhara"},
     {"role": "Business Development Officer", "org": "Imark Digital (Fintech & Healthtech)", "period": "2020 – 2021", "place": "Kathmandu"},
-    {"role": "Junior Officer – Sales", "org": "Sipradi Autoparts (Tata Genuine Parts)", "period": "2018 – 2020", "place": "Pokhara"}
+    {"role": "Social Work Intern", "org": "3 Angels Nepal (anti-trafficking)", "period": "2017", "place": "Pokhara"}
   ],
   "education": [
     {"degree": "Bachelor of Laws (LLB)", "school": "Faculty of Law, Tribhuvan University", "period": "2023 – 2026"},
-    {"degree": "MBA, Finance", "school": "Asia Pacific University (APU)", "period": "2021 – 2024"},
+    {"degree": "MBA", "school": "Asia Pacific University (APU)", "period": "2021 – 2024"},
     {"degree": "MBS, Marketing", "school": "Tribhuvan University", "period": "2019 – 2021"},
     {"degree": "BBA, Marketing", "school": "Pokhara University", "period": "2013 – 2017"}
   ]

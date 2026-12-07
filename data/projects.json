@@ -1,32 +1,32 @@
 {
   "items": [
     {
-      "title": "SmileWorks Solutions",
-      "role": "Director",
-      "image": "",
-      "link": "",
-      "summary": "A BPO and FDI company with teams in Pokhara and Kathmandu, delivering revenue cycle management, bookkeeping, scheduling, CRM and digital marketing to U.S. healthcare and dental practices — and building international-standard jobs for young professionals in Nepal."
-    },
-    {
       "title": "Global Citizens",
       "role": "Co-founder",
       "image": "",
       "link": "https://www.global-citizens.net",
-      "summary": "International volunteer programs, educational travel, cultural immersion and locally led community projects around Pokhara."
+      "summary": "International volunteering, educational travel, cultural immersion and community-led projects in Nepal. We have hosted 32 travellers from countries including the United States, India, Liberia and Pakistan, working with local farmers, homestays and drivers."
     },
     {
-      "title": "Global Roots Marketplace",
+      "title": "Global Roots",
       "role": "An initiative of Global Citizens",
       "image": "",
       "link": "",
-      "summary": "Connecting eco-friendly products from Nepali makers and artisans with conscious buyers worldwide, built on ethical trade and fair value for producers."
+      "summary": "Regenerative tourism and a marketplace for local makers: digital storytelling, product photography and cultural experiences that help farmers and artisans reach the world while keeping ownership of their heritage."
     },
     {
-      "title": "Teaching Events & Tourism",
-      "role": "Lecturer, Informatics College Pokhara",
+      "title": "SmileWorks Solutions",
+      "role": "Director · BPO",
       "image": "",
       "link": "",
-      "summary": "Modules including Managing Cultural Tourism and Regeneration on a BBA program affiliated with London Metropolitan University, plus Tourism and Mountaineering under CTEVT."
+      "summary": "A business process outsourcing company with teams in Pokhara and Kathmandu serving U.S. healthcare and dental practices — revenue cycle, bookkeeping, scheduling, CRM and digital marketing — creating skilled jobs for young Nepalis."
+    },
+    {
+      "title": "Teaching Cultural Tourism",
+      "role": "Lecturer",
+      "image": "",
+      "link": "",
+      "summary": "Managing Cultural Tourism and Regeneration on a London Metropolitan University-affiliated BBA in Pokhara, and Tourism & Mountaineering under CTEVT — with students building real destination transformation plans."
     }
   ]
 }
