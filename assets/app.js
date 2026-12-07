@@ -88,8 +88,7 @@
           <div class="ctas"><a class="btn btn-gold" href="#story">Read my story</a><a class="btn btn-ghost" href="/contact.html">Let's connect</a></div>
         </div>
         <div class="portrait"><div class="frame" ${site.photo ? `style="background-image:url('${esc(site.photo)}')"` : ''}>${site.photo ? '' : esc(initials(site.name))}</div>
-          ${st[0] ? `<div class="badge"><b>${esc(st[0].prefix)}${esc(st[0].value)}${esc(st[0].suffix)}</b>${esc(st[0].label)}</div>` : ''}
-          ${st[1] ? `<div class="badge b2"><b>${esc(st[1].prefix)}${esc(st[1].value)}${esc(st[1].suffix)}</b>${esc(st[1].label)}</div>` : ''}
+          ${(site.badges||[]).slice(0,2).map((g,k) => `<div class="badge slogan ${k ? 'b2' : ''}"><b>${esc(g.title)}</b>${esc(g.text)}</div>`).join('')}
         </div>
       </div>
     </section>

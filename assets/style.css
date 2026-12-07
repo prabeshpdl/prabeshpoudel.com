@@ -297,3 +297,5 @@ img.mono{width:46px;height:46px;border:0;border-radius:50%;padding:0;display:blo
 .portrait .badge b{font-size:22px}
 .portrait .badge.b2{top:auto;bottom:120px;left:auto;right:-48px}
 @media (max-width:1200px){.portrait .badge{left:-20px}.portrait .badge.b2{right:-20px}}
+.portrait .badge.slogan b{font-size:19px;font-style:italic;line-height:1.2;margin-bottom:4px}
+.portrait .badge.slogan{max-width:215px}
