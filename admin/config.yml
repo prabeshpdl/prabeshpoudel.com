@@ -18,9 +18,29 @@ collections:
         file: data/site.json
         fields:
           - {name: name, label: Full name, widget: string}
-          - {name: tagline, label: Tagline under banner, widget: string}
-          - {name: hero_image, label: Banner image (wide photo), widget: image, required: false}
+          - {name: headline, label: Big headline on home page, widget: string}
+          - {name: roles, label: Rotating roles (typed one after another), widget: list, field: {name: r, label: Role, widget: string}}
+          - {name: tagline, label: Intro sentence under headline, widget: text}
+          - {name: hero_image, label: Optional background photo for top section, widget: image, required: false}
           - {name: photo, label: Profile photo, widget: image, required: false}
+          - {name: quote, label: Personal quote, widget: text, required: false}
+          - name: stats
+            label: Achievement numbers (animated)
+            widget: list
+            summary: "{{prefix}}{{value}}{{suffix}} — {{label}}"
+            fields:
+              - {name: prefix, label: Before number (e.g. NPR ), widget: string, required: false}
+              - {name: value, label: Number, widget: string}
+              - {name: suffix, label: After number (e.g. Cr or %), widget: string, required: false}
+              - {name: label, label: Description, widget: string}
+          - name: pillars
+            label: What I do (cards)
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - {name: icon, label: Icon (one symbol or emoji), widget: string}
+              - {name: title, label: Title, widget: string}
+              - {name: text, label: Text, widget: text}
           - {name: intro, label: First line of bio, widget: string}
           - {name: bio, label: Bio paragraphs, widget: list, field: {name: p, label: Paragraph, widget: text}}
           - name: experience
@@ -42,6 +62,7 @@ collections:
               - {name: period, label: Period, widget: string}
           - {name: email, label: Email (contact form sends here), widget: string}
           - {name: phone, label: Phone (leave empty to hide), widget: string, required: false}
+          - {name: whatsapp, label: WhatsApp number with country code (shows a floating button; empty hides it), widget: string, required: false}
           - {name: location, label: Location, widget: string, required: false}
           - {name: linkedin, label: LinkedIn URL, widget: string, required: false}
           - {name: facebook, label: Facebook URL, widget: string, required: false}
