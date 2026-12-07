@@ -41,6 +41,16 @@ collections:
               - {name: icon, label: Icon (one symbol or emoji), widget: string}
               - {name: title, label: Title, widget: string}
               - {name: text, label: Text, widget: text}
+          - name: engagement
+            label: Social engagement
+            widget: list
+            summary: "{{org}}"
+            fields:
+              - {name: org, label: Organisation or cause, widget: string}
+              - {name: text, label: What you do, widget: text}
+          - {name: research_title, label: Research title (empty hides the section), widget: string, required: false}
+          - {name: research_text, label: Research summary, widget: text, required: false}
+          - {name: research_questions, label: Research questions, widget: list, required: false, field: {name: q, label: Question, widget: string}}
           - {name: intro, label: First line of bio, widget: string}
           - {name: bio, label: Bio paragraphs, widget: list, field: {name: p, label: Paragraph, widget: text}}
           - name: experience
