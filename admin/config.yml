@@ -7,7 +7,7 @@ media_folder: images/uploads
 public_folder: /images/uploads
 site_url: https://prabeshpoudel.com
 display_url: https://prabeshpoudel.com
-logo_url: /assets/avatar-sketch.png
+logo_url: /assets/avatar.svg
 
 collections:
   - name: settings
