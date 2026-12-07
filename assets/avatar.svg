@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="c"><circle cx="100" cy="100" r="92"/></clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3358"/><stop offset="1" stop-color="#0d1726"/></linearGradient>
+    <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a8f98"/><stop offset="1" stop-color="#5d626b"/></linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="98" fill="#c9a24b"/>
+  <circle cx="100" cy="100" r="92" fill="url(#bg)"/>
+  <g clip-path="url(#c)">
+    <!-- suit -->
+    <path d="M28 200 C30 165 52 150 78 143 L100 160 L122 143 C148 150 170 165 172 200 Z" fill="url(#suit)"/>
+    <!-- shirt -->
+    <path d="M80 141 L100 176 L120 141 L112 136 L100 150 L88 136 Z" fill="#fff"/>
+    <!-- lapels -->
+    <path d="M78 143 L100 176 L86 200 L70 200 L72 160 Z" fill="#767b84"/>
+    <path d="M122 143 L100 176 L114 200 L130 200 L128 160 Z" fill="#6c717a"/>
+    <path d="M60 172 L74 168 L76 174 L62 178 Z" fill="#fff" opacity=".9"/>
+    <!-- neck -->
+    <path d="M86 118 L86 140 Q100 152 114 140 L114 118 Z" fill="#b97f58"/>
+    <!-- ears -->
+    <ellipse cx="62" cy="96" rx="7" ry="11" fill="#c98d64"/>
+    <ellipse cx="138" cy="96" rx="7" ry="11" fill="#c98d64"/>
+    <!-- face -->
+    <path d="M64 82 Q64 50 100 48 Q136 50 136 82 L136 104 Q134 132 100 138 Q66 132 64 104 Z" fill="#d49b72"/>
+    <!-- beard -->
+    <path d="M65 98 Q67 126 100 137 Q133 126 135 98 Q131 108 125 112 Q117 106 100 107 Q83 106 75 112 Q69 108 65 98 Z" fill="#2a211c"/>
+    <path d="M85 112 Q100 104 115 112 Q108 110 100 110 Q92 110 85 112 Z" fill="#2a211c"/>
+    <path d="M89 116 Q100 112 111 116 Q106 123 100 123 Q94 123 89 116 Z" fill="#b5675a"/>
+    <path d="M90 116.5 Q100 119 110 116.5" stroke="#fff" stroke-width="1.6" fill="none" opacity=".85"/>
+    <!-- hair -->
+    <path d="M60 86 Q56 52 76 38 Q92 26 116 30 Q140 34 144 60 Q146 76 140 88 Q138 70 128 62 Q118 56 104 58 Q84 58 74 64 Q66 70 64 88 Z" fill="#1d1816"/>
+    <path d="M70 50 Q84 22 120 28 Q138 32 142 50 Q124 36 104 40 Q86 42 70 50 Z" fill="#2e2622"/>
+    <!-- brows -->
+    <path d="M74 80 Q84 74 94 79" stroke="#1d1816" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M106 79 Q116 74 126 80" stroke="#1d1816" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <!-- eyes -->
+    <ellipse cx="84" cy="89" rx="5.4" ry="4" fill="#1d1816"/>
+    <ellipse cx="116" cy="89" rx="5.4" ry="4" fill="#1d1816"/>
+    <circle cx="85.5" cy="88" r="1.2" fill="#fff"/>
+    <circle cx="117.5" cy="88" r="1.2" fill="#fff"/>
+    <!-- nose -->
+    <path d="M100 90 Q98 100 94 104 Q100 107 106 104" stroke="#a8704c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

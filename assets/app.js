@@ -28,7 +28,7 @@
 
   function chrome(site){
     const h = $('#header');
-    h.innerHTML = `<div class="nav"><a class="brand" href="/"><span class="mono">${esc(initials(site.name))}</span><b>${esc(site.name)}</b></a>
+    h.innerHTML = `<div class="nav"><a class="brand" href="/"><img class="mono" src="/assets/avatar.svg" alt=""><b>${esc(site.name)}</b></a>
       <button class="menu-toggle" aria-label="Menu">&#9776;</button>
       <ul class="menu">${NAV.map(n => `<li><a href="${n[0]}" class="${(page===n[2] || (page==='post'&&n[2]==='articles'))?'active':''}">${n[1]}</a></li>`).join('')}</ul></div>`;
     $('.menu-toggle', h).onclick = () => $('.menu', h).classList.toggle('open');
@@ -58,9 +58,17 @@
       <a class="more" href="${href}" ${ext ? 'target="_blank" rel="noopener"' : ''}>${ext ? 'Read on ' + esc(i.outlet || 'source') : 'Read the story'}</a></div></article>`;
   }
   function projectCard(i){
-    return `<article class="card reveal"><div class="thumb ${i.image ? '' : 'empty'}" data-i="${esc(initials(i.title))}" ${i.image ? `style="background-image:url('${esc(i.image)}')"` : ''}></div><div class="body">
+    const vis = i.logo ? `<div class="plate ${i.dark ? 'dark' : ''}"><img src="${esc(i.logo)}" alt="${esc(i.title)} logo" loading="lazy"></div>`
+      : `<div class="thumb ${i.image ? '' : 'empty'}" data-i="${esc(initials(i.title))}" ${i.image ? `style="background-image:url('${esc(i.image)}')"` : ''}></div>`;
+    return `<article class="card reveal">${vis}<div class="body">
       <div class="meta">${esc(i.role)}</div><h3>${esc(i.title)}</h3><p>${esc(i.summary)}</p>
-      ${i.link ? `<a class="more" href="${esc(i.link)}" target="_blank" rel="noopener">Visit</a>` : ''}</div></article>`;
+      ${i.link ? `<a class="more" href="${esc(i.link)}" target="_blank" rel="noopener">Visit ${esc(i.link.replace(/^https?:\/\/(www\.)?/,'').replace(/\/.*$/,''))}</a>` : ''}</div></article>`;
+  }
+  function orgCard(o, cls){
+    return `<a class="org reveal ${cls||''}" href="${esc(o.url)}" target="_blank" rel="noopener">
+      <div class="plate ${o.dark ? 'dark' : ''}"><img src="${esc(o.logo)}" alt="${esc(o.name || o.org)} logo" loading="lazy"></div>
+      <div class="org-body">${o.role ? `<div class="meta">${esc(o.role)}</div>` : ''}<h3>${esc(o.name || o.org)}</h3><p>${esc(o.text)}</p>
+      <span class="visit">${esc(String(o.url).replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))} ↗</span></div></a>`;
   }
 
   async function home(site){
@@ -88,6 +96,9 @@
 
     ${st.length ? `<section class="stats" id="impact"><div class="wrap">${st.map(s => `<div class="stat reveal"><b>${esc(s.prefix)}<span class="count" data-to="${esc(s.value)}">0</span><sup>${esc(s.suffix)}</sup></b><span>${esc(s.label)}</span></div>`).join('')}</div></section>` : ''}
 
+    ${[...(site.ventures||[]), ...(site.engagement||[])].length ? `<section class="logo-band"><div class="wrap"><p class="band-label">Organisations I build &amp; support</p></div>
+      <div class="marquee"><div class="track">${[0,1].map(() => [...(site.ventures||[]), ...(site.engagement||[])].map(o => `<a href="${esc(o.url)}" target="_blank" rel="noopener" title="${esc(o.name || o.org)}" class="${o.dark ? 'dk' : ''}"><img src="${esc(o.logo)}" alt="${esc(o.name || o.org)}"></a>`).join('')).join('')}</div></div></section>` : ''}
+
     <section class="section" id="story"><div class="wrap about">
       <div class="reveal"><span class="eyebrow">My story</span><p class="quote">${esc(site.quote)}</p><div class="sig">${esc(site.name)}</div></div>
       <div class="prose reveal"><p class="lede">${esc(site.intro)}</p>${(site.bio||[]).map(p => `<p>${esc(p)}</p>`).join('')}
@@ -101,12 +112,12 @@
 
     <section class="section"><div class="wrap">
       <div class="row-head"><div class="head reveal"><span class="eyebrow">Ventures</span><h2>Building things that last</h2></div><a class="link-arrow" href="/projects.html">All ventures & projects →</a></div>
-      <div class="grid">${(projs.items||[]).slice(0,3).map(projectCard).join('')}</div>
+      <div class="orgs">${(site.ventures||[]).map(o => orgCard(o)).join('') || (projs.items||[]).slice(0,3).map(projectCard).join('')}</div>
     </div></section>
 
-    ${(site.engagement||[]).length ? `<section class="section bg-sand"><div class="wrap engage">
-      <div class="reveal"><span class="eyebrow">Social engagement</span><h2 class="h2">Development is more than economic numbers</h2><p class="muted">Community well-being depends on jobs, a healthy environment, public health, cultural identity and a real voice in decisions. These are the groups and causes I give my time to.</p></div>
-      <div class="engage-list">${site.engagement.map(e => `<div class="engage-item reveal"><h4>${esc(e.org)}</h4><p>${esc(e.text)}</p></div>`).join('')}</div>
+    ${(site.engagement||[]).length ? `<section class="section bg-sand"><div class="wrap">
+      <div class="head center reveal"><span class="eyebrow">Social engagement</span><h2>Development is more than economic numbers</h2><p>Community well-being depends on a healthy environment, public health, education and a real voice in decisions. These are the organisations I give my time to.</p></div>
+      <div class="orgs">${site.engagement.map(o => orgCard(o)).join('')}</div>
     </div></section>` : ''}
 
     ${site.research_title ? `<section class="section bg-navy"><div class="wrap research">
