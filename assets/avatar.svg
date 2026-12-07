@@ -1,44 +1,68 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
   <defs>
     <clipPath id="c"><circle cx="100" cy="100" r="92"/></clipPath>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3358"/><stop offset="1" stop-color="#0d1726"/></linearGradient>
-    <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a8f98"/><stop offset="1" stop-color="#5d626b"/></linearGradient>
+    <radialGradient id="bg" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="#2a4470"/><stop offset="1" stop-color="#0d1726"/></radialGradient>
+    <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9aa0a8"/><stop offset="1" stop-color="#656a73"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcaa84"/><stop offset="1" stop-color="#cf9a73"/></linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2420"/><stop offset="1" stop-color="#16110f"/></linearGradient>
   </defs>
   <circle cx="100" cy="100" r="98" fill="#c9a24b"/>
   <circle cx="100" cy="100" r="92" fill="url(#bg)"/>
   <g clip-path="url(#c)">
-    <!-- suit -->
-    <path d="M28 200 C30 165 52 150 78 143 L100 160 L122 143 C148 150 170 165 172 200 Z" fill="url(#suit)"/>
-    <!-- shirt -->
-    <path d="M80 141 L100 176 L120 141 L112 136 L100 150 L88 136 Z" fill="#fff"/>
+    <!-- blazer -->
+    <path d="M24 200 C26 164 50 148 80 141 L100 158 L120 141 C150 148 174 164 176 200 Z" fill="url(#suit)"/>
+    <!-- shirt (open collar) -->
+    <path d="M82 138 L100 172 L118 138 L111 133 L100 147 L89 133 Z" fill="#fbfbfb"/>
+    <path d="M89 133 L100 147 L94 152 L83 139 Z" fill="#e6e7ea"/>
+    <path d="M111 133 L100 147 L106 152 L117 139 Z" fill="#e6e7ea"/>
     <!-- lapels -->
-    <path d="M78 143 L100 176 L86 200 L70 200 L72 160 Z" fill="#767b84"/>
-    <path d="M122 143 L100 176 L114 200 L130 200 L128 160 Z" fill="#6c717a"/>
-    <path d="M60 172 L74 168 L76 174 L62 178 Z" fill="#fff" opacity=".9"/>
+    <path d="M80 141 L100 172 L88 200 L70 200 L73 158 Z" fill="#7d838c"/>
+    <path d="M120 141 L100 172 L112 200 L130 200 L127 158 Z" fill="#737981"/>
+    <path d="M80 141 L73 158 L82 160 Z" fill="#5e636b"/>
+    <path d="M120 141 L127 158 L118 160 Z" fill="#5e636b"/>
+    <!-- pocket square -->
+    <path d="M134 170 L148 166 L150 171 L136 175 Z" fill="#fff"/>
     <!-- neck -->
-    <path d="M86 118 L86 140 Q100 152 114 140 L114 118 Z" fill="#b97f58"/>
+    <path d="M87 116 L87 138 Q100 148 113 138 L113 116 Z" fill="#c08a63"/>
+    <path d="M87 126 Q100 134 113 126 L113 132 Q100 140 87 132 Z" fill="#b07a55" opacity=".6"/>
     <!-- ears -->
-    <ellipse cx="62" cy="96" rx="7" ry="11" fill="#c98d64"/>
-    <ellipse cx="138" cy="96" rx="7" ry="11" fill="#c98d64"/>
+    <ellipse cx="63" cy="96" rx="6.5" ry="10" fill="#d09c75"/>
+    <ellipse cx="137" cy="96" rx="6.5" ry="10" fill="#d09c75"/>
+    <path d="M62 92 Q65 96 62 101" stroke="#b7835d" stroke-width="1.6" fill="none"/>
+    <path d="M138 92 Q135 96 138 101" stroke="#b7835d" stroke-width="1.6" fill="none"/>
     <!-- face -->
-    <path d="M64 82 Q64 50 100 48 Q136 50 136 82 L136 104 Q134 132 100 138 Q66 132 64 104 Z" fill="#d49b72"/>
-    <!-- beard -->
-    <path d="M65 98 Q67 126 100 137 Q133 126 135 98 Q131 108 125 112 Q117 106 100 107 Q83 106 75 112 Q69 108 65 98 Z" fill="#2a211c"/>
-    <path d="M85 112 Q100 104 115 112 Q108 110 100 110 Q92 110 85 112 Z" fill="#2a211c"/>
-    <path d="M89 116 Q100 112 111 116 Q106 123 100 123 Q94 123 89 116 Z" fill="#b5675a"/>
-    <path d="M90 116.5 Q100 119 110 116.5" stroke="#fff" stroke-width="1.6" fill="none" opacity=".85"/>
-    <!-- hair -->
-    <path d="M60 86 Q56 52 76 38 Q92 26 116 30 Q140 34 144 60 Q146 76 140 88 Q138 70 128 62 Q118 56 104 58 Q84 58 74 64 Q66 70 64 88 Z" fill="#1d1816"/>
-    <path d="M70 50 Q84 22 120 28 Q138 32 142 50 Q124 36 104 40 Q86 42 70 50 Z" fill="#2e2622"/>
+    <path d="M65 80 Q65 50 100 48 Q135 50 135 80 L135 102 Q133 128 100 134 Q67 128 65 102 Z" fill="url(#skin)"/>
+    <!-- short trimmed beard (soft) -->
+    <path d="M66 98 Q68 124 100 134 Q132 124 134 98 Q131 108 125 113 Q117 120 100 121 Q83 120 75 113 Q69 108 66 98 Z" fill="#2b2420" opacity=".72"/>
+    <path d="M70 96 Q70 106 76 112" stroke="#2b2420" stroke-width="2" fill="none" opacity=".35"/>
+    <path d="M130 96 Q130 106 124 112" stroke="#2b2420" stroke-width="2" fill="none" opacity=".35"/>
+    <!-- light mustache -->
+    <path d="M90 108 Q100 105 110 108 Q105 109.5 100 109.5 Q95 109.5 90 108 Z" fill="#2b2420" opacity=".45"/>
+    <!-- lips / gentle smile -->
+    <path d="M90 113 Q100 118.5 110 113 Q105 116 100 116.4 Q95 116 90 113 Z" fill="#a8614f"/>
+    <path d="M89 112.5 Q100 119.5 111 112.5" stroke="#7c4033" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <!-- cheeks -->
+    <ellipse cx="78" cy="102" rx="6" ry="3.5" fill="#e29b80" opacity=".25"/>
+    <ellipse cx="122" cy="102" rx="6" ry="3.5" fill="#e29b80" opacity=".25"/>
+    <!-- hair: short sides, textured top swept up -->
+    <path d="M62 88 Q58 60 70 46 Q84 30 106 30 Q130 30 140 48 Q146 62 139 88 Q137 72 129 64 Q120 58 108 60 Q92 58 80 62 Q69 68 66 88 Z" fill="url(#hair)"/>
+    <path d="M70 50 Q76 30 98 27 Q112 25 122 30 Q132 34 136 44 Q124 36 112 37 Q114 33 106 33 Q96 33 90 38 Q80 40 70 50 Z" fill="#332924"/>
+    <path d="M78 44 Q86 34 98 33" stroke="#4a3d36" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
+    <path d="M100 32 Q112 30 124 36" stroke="#4a3d36" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
+    <path d="M88 40 Q98 34 110 36" stroke="#4a3d36" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".55"/>
     <!-- brows -->
-    <path d="M74 80 Q84 74 94 79" stroke="#1d1816" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <path d="M106 79 Q116 74 126 80" stroke="#1d1816" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M75 80 Q84 75.5 93 79" stroke="#1f1916" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M107 79 Q116 75.5 125 80" stroke="#1f1916" stroke-width="4" fill="none" stroke-linecap="round"/>
     <!-- eyes -->
-    <ellipse cx="84" cy="89" rx="5.4" ry="4" fill="#1d1816"/>
-    <ellipse cx="116" cy="89" rx="5.4" ry="4" fill="#1d1816"/>
-    <circle cx="85.5" cy="88" r="1.2" fill="#fff"/>
-    <circle cx="117.5" cy="88" r="1.2" fill="#fff"/>
+    <path d="M77 89 Q84 84.5 91 89 Q84 92 77 89 Z" fill="#fff"/>
+    <path d="M109 89 Q116 84.5 123 89 Q116 92 109 89 Z" fill="#fff"/>
+    <circle cx="84.5" cy="88.6" r="3" fill="#2a1d17"/>
+    <circle cx="115.5" cy="88.6" r="3" fill="#2a1d17"/>
+    <circle cx="85.6" cy="87.6" r="0.9" fill="#fff"/>
+    <circle cx="116.6" cy="87.6" r="0.9" fill="#fff"/>
+    <path d="M77 89 Q84 84 91 89" stroke="#2a1d17" stroke-width="1.6" fill="none"/>
+    <path d="M109 89 Q116 84 123 89" stroke="#2a1d17" stroke-width="1.6" fill="none"/>
     <!-- nose -->
-    <path d="M100 90 Q98 100 94 104 Q100 107 106 104" stroke="#a8704c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M100 89 Q99 98 95 101 Q100 104 105 101" stroke="#b07a55" stroke-width="2" fill="none" stroke-linecap="round"/>
   </g>
 </svg>

@@ -28,7 +28,7 @@
 
   function chrome(site){
     const h = $('#header');
-    h.innerHTML = `<div class="nav"><a class="brand" href="/"><img class="mono" src="/assets/avatar-sketch.png?v=7" alt="Prabesh Poudel"><b>${esc(site.name)}</b></a>
+    h.innerHTML = `<div class="nav"><a class="brand" href="/"><img class="mono" src="/assets/avatar.svg?v=8" alt="Prabesh Poudel"><b>${esc(site.name)}</b></a>
       <button class="menu-toggle" aria-label="Menu">&#9776;</button>
       <ul class="menu">${NAV.map(n => `<li><a href="${n[0]}" class="${(page===n[2] || (page==='post'&&n[2]==='articles'))?'active':''}">${n[1]}</a></li>`).join('')}</ul></div>`;
     $('.menu-toggle', h).onclick = () => $('.menu', h).classList.toggle('open');
