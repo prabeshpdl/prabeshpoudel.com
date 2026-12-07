@@ -32,12 +32,6 @@
     <path d="M138 92 Q135 96 138 101" stroke="#b7835d" stroke-width="1.6" fill="none"/>
     <!-- face -->
     <path d="M65 80 Q65 50 100 48 Q135 50 135 80 L135 102 Q133 128 100 134 Q67 128 65 102 Z" fill="url(#skin)"/>
-    <!-- short trimmed beard (soft) -->
-    <path d="M66 98 Q68 124 100 134 Q132 124 134 98 Q131 108 125 113 Q117 120 100 121 Q83 120 75 113 Q69 108 66 98 Z" fill="#2b2420" opacity=".72"/>
-    <path d="M70 96 Q70 106 76 112" stroke="#2b2420" stroke-width="2" fill="none" opacity=".35"/>
-    <path d="M130 96 Q130 106 124 112" stroke="#2b2420" stroke-width="2" fill="none" opacity=".35"/>
-    <!-- light mustache -->
-    <path d="M90 108 Q100 105 110 108 Q105 109.5 100 109.5 Q95 109.5 90 108 Z" fill="#2b2420" opacity=".45"/>
     <!-- lips / gentle smile -->
     <path d="M90 113 Q100 118.5 110 113 Q105 116 100 116.4 Q95 116 90 113 Z" fill="#a8614f"/>
     <path d="M89 112.5 Q100 119.5 111 112.5" stroke="#7c4033" stroke-width="1.6" fill="none" stroke-linecap="round"/>
