@@ -20,7 +20,7 @@
 
   get('site').then(site => {
     const cur = NAV.find(n => n[2] === page);
-    document.title = (page === 'home' || !cur ? '' : cur[1] + ' | ') + (site.name || 'Prabesh Poudel') + (page === 'home' ? ' | Banker · Entrepreneur · Educator' : '');
+    document.title = (page === 'home' || !cur ? '' : cur[1] + ' | ') + (site.name || 'Prabesh Poudel') + (page === 'home' ? ' | Tourism · Entrepreneurship · Community' : '');
     chrome(site);
     const r = {home, articles, post, projects, media, contact}[page];
     Promise.resolve(r && r(site)).then(effects);
@@ -36,7 +36,7 @@
     const soc = [['linkedin','in'],['facebook','f'],['twitter','X'],['instagram','ig']].filter(s => site[s[0]])
       .map(s => `<a href="${esc(site[s[0]])}" target="_blank" rel="noopener" aria-label="${s[0]}">${s[1]}</a>`).join('');
     $('#footer').innerHTML = `<div class="wrap"><div class="fgrid">
-      <div class="fbrand"><b>${esc(site.name)}</b><p>${esc((site.roles||[]).slice(0,3).join(' · '))}<br>${esc(site.location)}</p><div class="social">${soc}</div></div>
+      <div class="fbrand"><b>${esc(site.name)}</b><p>${esc((site.roles||[]).slice(0,4).join(' · '))}<br>${esc(site.location)}</p><div class="social">${soc}</div></div>
       <div><h5>Explore</h5>${NAV.map(n => `<a href="${n[0]}">${n[1]}</a>`).join('')}</div>
       <div><h5>Get in touch</h5>${site.email ? `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>` : ''}${site.phone ? `<a href="tel:${esc(site.phone)}">${esc(site.phone)}</a>` : ''}<a href="/contact.html">Send a message →</a></div>
       </div><div class="fbottom"><span>© ${new Date().getFullYear()} ${esc(site.name)}. All rights reserved.</span><span>prabeshpoudel.com</span></div></div>`;
@@ -67,41 +67,36 @@
     const [arts, projs] = await Promise.all([get('articles'), get('projects')]);
     const heroBg = site.hero_image ? `style="background-image:url('${esc(site.hero_image)}')"` : '';
     const st = site.stats || [];
+    const hw = esc(site.headline || site.name).split(' ');
+    const headline = hw.length > 2 ? hw.slice(0,-2).join(' ') + ' <em>' + hw.slice(-2).join(' ') + '</em>' : hw.join(' ');
     $('#main').innerHTML = `
     <section class="hero ${site.hero_image ? 'has-img' : ''}" ${heroBg}><div class="stars"></div>${ridges}
       <div class="hero-inner">
         <div>
           <span class="eyebrow">${esc(site.location)}</span>
-          <h1>${esc(site.headline || site.name).replace(/(Nepal['’]?s?|business\.?)/i, '<em>$1</em>')}</h1>
+          <h1>${headline}</h1>
           <div class="rotator">I'm <strong style="font-weight:600">${esc(site.name)}</strong> — <span id="role">${esc((site.roles||[''])[0])}</span><i class="caret"></i></div>
           <p class="lead">${esc(site.tagline)}</p>
-          <div class="ctas"><a class="btn btn-gold" href="/contact.html">Work with me</a><a class="btn btn-ghost" href="#journey">See my journey</a></div>
+          <div class="ctas"><a class="btn btn-gold" href="#story">Read my story</a><a class="btn btn-ghost" href="/contact.html">Let's connect</a></div>
         </div>
         <div class="portrait"><div class="frame" ${site.photo ? `style="background-image:url('${esc(site.photo)}')"` : ''}>${site.photo ? '' : esc(initials(site.name))}</div>
           ${st[0] ? `<div class="badge"><b>${esc(st[0].prefix)}${esc(st[0].value)}${esc(st[0].suffix)}</b>${esc(st[0].label)}</div>` : ''}
           ${st[1] ? `<div class="badge b2"><b>${esc(st[1].prefix)}${esc(st[1].value)}${esc(st[1].suffix)}</b>${esc(st[1].label)}</div>` : ''}
         </div>
       </div>
-      <a class="scroll-cue" href="#impact"><i></i>Scroll</a>
     </section>
 
     ${st.length ? `<section class="stats" id="impact"><div class="wrap">${st.map(s => `<div class="stat reveal"><b>${esc(s.prefix)}<span class="count" data-to="${esc(s.value)}">0</span><sup>${esc(s.suffix)}</sup></b><span>${esc(s.label)}</span></div>`).join('')}</div></section>` : ''}
 
-    <section class="section"><div class="wrap about">
-      <div class="reveal"><span class="eyebrow">About</span><p class="quote">${esc(site.quote)}</p><div class="sig">${esc(site.name)}</div></div>
-      <div class="prose reveal"><p><strong>${esc(site.intro)}</strong></p>${(site.bio||[]).map(p => `<p>${esc(p)}</p>`).join('')}
-        <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn btn-dark" href="/projects.html">Explore my ventures</a>${site.linkedin ? `<a class="btn" style="border-color:var(--line)" href="${esc(site.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>` : ''}</div></div>
+    <section class="section" id="story"><div class="wrap about">
+      <div class="reveal"><span class="eyebrow">My story</span><p class="quote">${esc(site.quote)}</p><div class="sig">${esc(site.name)}</div></div>
+      <div class="prose reveal"><p class="lede">${esc(site.intro)}</p>${(site.bio||[]).map(p => `<p>${esc(p)}</p>`).join('')}
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn btn-dark" href="/projects.html">See my work</a>${site.linkedin ? `<a class="btn" style="border-color:var(--line)" href="${esc(site.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>` : ''}</div></div>
     </div></section>
 
     <section class="section bg-sand"><div class="wrap">
-      <div class="head center reveal"><span class="eyebrow">What I do</span><h2>Four arenas. One mission: growth.</h2><p>From the branch floor to the boardroom to the classroom.</p></div>
+      <div class="head center reveal"><span class="eyebrow">What I do</span><h2>Four ways I connect people and places</h2><p>Tourism, jobs, community and learning — each one feeding the others.</p></div>
       <div class="pillars">${(site.pillars||[]).map(p => `<div class="pillar reveal"><div class="ico">${esc(p.icon)}</div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join('')}</div>
-    </div></section>
-
-    <section class="section bg-navy" id="journey"><div class="wrap">
-      <div class="head center reveal"><span class="eyebrow">Journey</span><h2>From sales floor to branch leader and founder</h2><p>Every step built on the last.</p></div>
-      <div class="journey">${(site.experience||[]).map(e => `<div class="step reveal"><div class="when">${esc(e.period)}</div><h4>${esc(e.role)}</h4><p>${esc(e.org)}${e.place ? ' · ' + esc(e.place) : ''}</p></div>`).join('')}</div>
-      <div class="edu">${(site.education||[]).map(e => `<div class="reveal"><b>${esc(e.degree)}</b><span>${esc(e.school)}</span><em>${esc(e.period)}</em></div>`).join('')}</div>
     </div></section>
 
     <section class="section"><div class="wrap">
@@ -109,20 +104,36 @@
       <div class="grid">${(projs.items||[]).slice(0,3).map(projectCard).join('')}</div>
     </div></section>
 
+    ${(site.engagement||[]).length ? `<section class="section bg-sand"><div class="wrap engage">
+      <div class="reveal"><span class="eyebrow">Social engagement</span><h2 class="h2">Development is more than economic numbers</h2><p class="muted">Community well-being depends on jobs, a healthy environment, public health, cultural identity and a real voice in decisions. These are the groups and causes I give my time to.</p></div>
+      <div class="engage-list">${site.engagement.map(e => `<div class="engage-item reveal"><h4>${esc(e.org)}</h4><p>${esc(e.text)}</p></div>`).join('')}</div>
+    </div></section>` : ''}
+
+    ${site.research_title ? `<section class="section bg-navy"><div class="wrap research">
+      <div class="reveal"><span class="eyebrow">Research</span><h2 class="h2">${esc(site.research_title)}</h2><p class="muted">${esc(site.research_text)}</p></div>
+      <ol class="rq">${(site.research_questions||[]).map(q => `<li class="reveal">${esc(q)}</li>`).join('')}</ol>
+    </div></section>` : ''}
+
+    <section class="section" id="journey"><div class="wrap">
+      <div class="head center reveal"><span class="eyebrow">Journey</span><h2>Experience & education</h2><p>Tourism, business, banking and teaching — every step built on the last.</p></div>
+      <div class="journey light">${(site.experience||[]).map(e => `<div class="step reveal"><div class="when">${esc(e.period)}</div><h4>${esc(e.role)}</h4><p>${esc(e.org)}${e.place ? ' · ' + esc(e.place) : ''}</p></div>`).join('')}</div>
+      <div class="edu light">${(site.education||[]).map(e => `<div class="reveal"><b>${esc(e.degree)}</b><span>${esc(e.school)}</span><em>${esc(e.period)}</em></div>`).join('')}</div>
+    </div></section>
+
     <section class="section bg-sand"><div class="wrap">
-      <div class="row-head"><div class="head reveal"><span class="eyebrow">Writing</span><h2>Ideas on banking, business & Nepal</h2></div><a class="link-arrow" href="/articles.html">All articles & blogs →</a></div>
+      <div class="row-head"><div class="head reveal"><span class="eyebrow">Writing</span><h2>Notes on tourism, community & Nepal</h2></div><a class="link-arrow" href="/articles.html">All articles & blogs →</a></div>
       <div class="grid">${byDate(arts.items).slice(0,3).map(articleCard).join('') || '<p class="empty">New writing coming soon.</p>'}</div>
     </div></section>
 
     <section class="section"><div class="wrap"><div class="cta reveal">
-      <div><span class="eyebrow">Let's talk</span><h2>Have a business, banking or partnership idea?</h2><p>For speaking, mentoring, investment conversations or working with SmileWorks and Global Citizens — I'd like to hear from you.</p></div>
+      <div><span class="eyebrow">Let's work together</span><h2>Travel, volunteer, partner or research with me</h2><p>Whether you want to experience Nepal with Global Citizens, outsource to SmileWorks, collaborate on community projects or talk tourism research — I'd love to hear from you.</p></div>
       <a class="btn btn-gold" href="/contact.html">Start a conversation</a></div></div></section>`;
   }
 
   async function articles(){
     const d = await get('articles');
     const items = byDate(d.items);
-    $('#main').innerHTML = pageHero('Writing', 'Articles & Blogs', 'Newspaper columns and personal notes on banking, business, tourism and Nepal.') + `<section class="section"><div class="wrap">
+    $('#main').innerHTML = pageHero('Writing', 'Articles & Blogs', 'Newspaper columns and personal notes on tourism, community, enterprise and Nepal.') + `<section class="section"><div class="wrap">
       <div class="filters"><button data-f="all" class="on">All</button><button data-f="Newspaper Article">Newspaper Articles</button><button data-f="Blog">Blogs</button></div>
       <div class="grid" id="list"></div></div></section>`;
     const draw = f => {
@@ -158,7 +169,7 @@
 
   async function projects(){
     const d = await get('projects');
-    $('#main').innerHTML = pageHero('Ventures & Projects', 'Building businesses, jobs and communities', 'Companies I lead, initiatives I founded and work I teach.') +
+    $('#main').innerHTML = pageHero('Ventures & Projects', 'Building tourism, jobs and communities', 'Organisations I founded or lead, and the teaching that connects them.') +
       `<section class="section bg-sand"><div class="wrap grid">${(d.items||[]).map(projectCard).join('') || '<p class="empty">Nothing here yet.</p>'}</div></section>`;
   }
 
@@ -175,7 +186,7 @@
 
   function contact(site){
     const sent = new URLSearchParams(location.search).get('sent');
-    $('#main').innerHTML = pageHero('Contact', "Let's build something together", 'Banking, business, partnerships, speaking or volunteering — every good conversation starts with a message.') + `<section class="section"><div class="wrap contact">
+    $('#main').innerHTML = pageHero('Contact', "Let's build something together", 'Travel, volunteering, outsourcing, partnerships or research — every good conversation starts with a message.') + `<section class="section"><div class="wrap contact">
       <div class="info-card reveal"><h2>Get in touch</h2><p>I usually reply within two working days.</p>
         ${site.email ? `<div class="info-item"><div class="ico">✉</div><div><small>Email</small><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></div></div>` : ''}
         ${site.phone ? `<div class="info-item"><div class="ico">☎</div><div><small>Phone</small><a href="tel:${esc(site.phone)}">${esc(site.phone)}</a></div></div>` : ''}
@@ -188,7 +199,7 @@
         <input type="hidden" name="_template" value="table"><input type="text" name="_honey" style="display:none">
         <input type="hidden" name="_next" value="${location.origin}/contact.html?sent=1">
         <div class="two"><div><label for="n">Name</label><input id="n" name="name" required></div><div><label for="e">Email</label><input id="e" type="email" name="email" required></div></div>
-        <label for="t">Topic</label><select id="t" name="topic"><option>Banking & loans</option><option>Business / partnership</option><option>SmileWorks Solutions</option><option>Global Citizens / volunteering</option><option>Speaking or teaching</option><option>Other</option></select>
+        <label for="t">Topic</label><select id="t" name="topic"><option>Global Citizens / travel & volunteering</option><option>SmileWorks Solutions / outsourcing</option><option>Partnership or community project</option><option>Research or teaching</option><option>Speaking</option><option>Other</option></select>
         <label for="m">Message</label><textarea id="m" name="message" required></textarea>
         <button class="btn btn-gold" type="submit" style="margin-top:22px">Send message</button></form></div></div></section>`;
   }
