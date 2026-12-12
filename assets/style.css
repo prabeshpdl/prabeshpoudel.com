@@ -299,3 +299,14 @@ img.mono{width:46px;height:46px;border:0;border-radius:50%;padding:0;display:blo
 @media (max-width:1200px){.portrait .badge{left:-20px}.portrait .badge.b2{right:-20px}}
 .portrait .badge.slogan b{font-size:19px;font-style:italic;line-height:1.2;margin-bottom:4px}
 .portrait .badge.slogan{max-width:215px}
+/* 3D particle portrait */
+#pp3d{position:absolute;left:-18%;top:-10%;width:136%;height:120%;z-index:1;pointer-events:auto;cursor:crosshair}
+.portrait .frame{transition:opacity 1.2s ease}
+.portrait.is-3d .frame{opacity:0}
+.portrait.is-3d:before{border-color:rgba(201,162,75,.28)}
+.portrait .badge{z-index:3}
+.portrait.is-3d:after{content:"Move your cursor";position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.4);white-space:nowrap}
+@media (hover:none){.portrait.is-3d:after{content:"Touch the portrait"}}
+.portrait.is-3d .badge{left:-90px;bottom:150px;right:auto;top:auto}
+.portrait.is-3d .badge.b2{left:auto;right:-90px;bottom:24px}
+@media (max-width:1300px){.portrait.is-3d .badge{left:-40px}.portrait.is-3d .badge.b2{right:-40px}}

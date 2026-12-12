@@ -87,7 +87,7 @@
           <p class="lead">${esc(site.tagline)}</p>
           <div class="ctas"><a class="btn btn-gold" href="#story">Read my story</a><a class="btn btn-ghost" href="/contact.html">Let's connect</a></div>
         </div>
-        <div class="portrait"><div class="frame" ${site.photo ? `style="background-image:url('${esc(site.photo)}')"` : ''}>${site.photo ? '' : esc(initials(site.name))}</div>
+        <div class="portrait"><canvas id="pp3d" aria-label="3D particle portrait of ${esc(site.name)}"></canvas><div class="frame" ${site.photo ? `style="background-image:url('${esc(site.photo)}')"` : ''}>${site.photo ? '' : esc(initials(site.name))}</div>
           ${(site.badges||[]).slice(0,2).map((g,k) => `<div class="badge slogan ${k ? 'b2' : ''}"><b>${esc(g.title)}</b>${esc(g.text)}</div>`).join('')}
         </div>
       </div>
