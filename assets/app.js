@@ -76,9 +76,10 @@
     const heroBg = site.hero_image ? `style="background-image:url('${esc(site.hero_image)}')"` : '';
     const st = site.stats || [];
     const hw = esc(site.headline || site.name).split(' ');
-    const headline = hw.length > 2 ? hw.slice(0,-2).join(' ') + ' <em>' + hw.slice(-2).join(' ') + '</em>' : hw.join(' ');
+    const wrapW = (w, i, em) => `<span class="w"><span style="animation-delay:${0.15 + i*0.09}s">${em ? '<em>' + w + '</em>' : w}</span></span>`;
+    const headline = hw.map((w, i) => wrapW(w, i, hw.length > 2 && i >= hw.length - 2)).join(' ');
     $('#main').innerHTML = `
-    <section class="hero ${site.hero_image ? 'has-img' : ''}" ${heroBg}><div class="stars"></div>${ridges}
+    <section class="hero ${site.hero_image ? 'has-img' : ''}" ${heroBg}><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="spot"></div><div class="stars"></div>${ridges}
       <div class="hero-inner">
         <div>
           <span class="eyebrow">${esc(site.location)}</span>
@@ -87,9 +88,10 @@
           <p class="lead">${esc(site.tagline)}</p>
           <div class="ctas"><a class="btn btn-gold" href="#story">Read my story</a><a class="btn btn-ghost" href="/contact.html">Let's connect</a></div>
         </div>
-        <div class="portrait"><canvas id="pp3d" aria-label="3D particle portrait of ${esc(site.name)}"></canvas><div class="frame" ${site.photo ? `style="background-image:url('${esc(site.photo)}')"` : ''}>${site.photo ? '' : esc(initials(site.name))}</div>
+        <div class="portrait" id="portrait"><div class="tilt">
+          <div class="frame" ${site.photo ? `style="background-image:url('${esc(site.photo)}')"` : ''}>${site.photo ? '' : esc(initials(site.name))}<span class="shine"></span></div>
           ${(site.badges||[]).slice(0,2).map((g,k) => `<div class="badge slogan ${k ? 'b2' : ''}"><b>${esc(g.title)}</b>${esc(g.text)}</div>`).join('')}
-        </div>
+        </div></div>
       </div>
     </section>
 
@@ -108,6 +110,8 @@
       <div class="head center reveal"><span class="eyebrow">What I do</span><h2>Four ways I connect people and places</h2><p>Tourism, jobs, community and learning — each one feeding the others.</p></div>
       <div class="pillars">${(site.pillars||[]).map(p => `<div class="pillar reveal"><div class="ico">${esc(p.icon)}</div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join('')}</div>
     </div></section>
+
+    <section class="ticker" aria-hidden="true"><div class="ticker-track">${[0,1].map(() => (site.pillars||[]).map(p => `<span>${esc(p.title)}</span><i>✦</i>`).join('')).join('')}</div></section>
 
     <section class="section"><div class="wrap">
       <div class="row-head"><div class="head reveal"><span class="eyebrow">Ventures</span><h2>Building things that last</h2></div><a class="link-arrow" href="/projects.html">All ventures & projects →</a></div>
@@ -224,6 +228,28 @@
       const tick = n => { const p = Math.min(1, (n - t0) / 1600); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
       requestAnimationFrame(tick); }), {threshold:.5}) : null;
     document.querySelectorAll('.count:not([data-done])').forEach(el => { el.dataset.done = 1; co ? co.observe(el) : el.textContent = el.dataset.to; });
+    // portrait 3D tilt + hero spotlight
+    const pt = $('#portrait');
+    if (pt && !pt.dataset.on && matchMedia('(hover:hover)').matches) {
+      pt.dataset.on = 1; const tl = $('.tilt', pt), hero = $('.hero');
+      let rx = 0, ry = 0, cx = 0, cy = 0, gx = 50, gy = 30;
+      hero.addEventListener('pointermove', e => {
+        const r = pt.getBoundingClientRect();
+        const x = (e.clientX - (r.left + r.width/2)) / (r.width/2), y = (e.clientY - (r.top + r.height/2)) / (r.height/2);
+        ry = Math.max(-1, Math.min(1, x)) * 12; rx = Math.max(-1, Math.min(1, y)) * -10;
+        gx = (e.clientX - r.left) / r.width * 100; gy = (e.clientY - r.top) / r.height * 100;
+        const hr = hero.getBoundingClientRect();
+        hero.style.setProperty('--sx', (e.clientX - hr.left) + 'px'); hero.style.setProperty('--sy', (e.clientY - hr.top) + 'px');
+      });
+      hero.addEventListener('pointerleave', () => { rx = ry = 0; gx = 50; gy = 30; });
+      (function loop(){ cx += (rx - cx) * 0.08; cy += (ry - cy) * 0.08;
+        tl.style.transform = `rotateX(${cx.toFixed(2)}deg) rotateY(${cy.toFixed(2)}deg)`;
+        tl.style.setProperty('--gx', gx + '%'); tl.style.setProperty('--gy', gy + '%');
+        requestAnimationFrame(loop); })();
+    }
+    // card spotlight
+    document.querySelectorAll('.pillar, .org, .card, .engage-item').forEach(c => { if (c.dataset.sp) return; c.dataset.sp = 1;
+      c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px'); }); });
     // role rotator
     if (!window.__rot && $('#role')) { window.__rot = 1; get('site').then(s => rotate(s.roles || [])); }
   }
