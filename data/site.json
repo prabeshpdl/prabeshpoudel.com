@@ -180,16 +180,16 @@
     {
       "name": "Global Roots Marketplace",
       "role": "An initiative of Global Citizens",
-      "logo": "/images/logos/global-roots.png",
+      "logo": "/images/logos/global-roots-2.png",
       "url": "https://roots.global-citizens.net",
       "text": "Sustainable products from local makers and artisans, sold worldwide through ethical trade."
     },
     {
       "name": "SmileWorks Solutions",
       "role": "Director · BPO",
-      "logo": "/images/logos/smileworks.png",
-      "dark": true,
-      "url": "https://smileworksglobal.com",
+      "logo": "/images/logos/smileworks-2.png",
+      "dark": false,
+      "url": "https://www.smileworksglobal.com",
       "text": "Back-office, revenue-cycle and digital services from Pokhara and Kathmandu for U.S. healthcare and dental practices."
     }
   ],
